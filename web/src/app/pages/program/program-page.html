@@ -174,29 +174,15 @@
 							}}</time>
 							<span class="m-weekdays">{{ weekdays(event.dateFrom, event.dateTill) }}</span>
 						</div>
-						<details
-							class="m-card"
-							[style.border-radius]="radius(i + 1)"
-							[open]="event.id === (targetId() ?? firstEventId())"
-						>
-							<summary>
+						<div class="m-card" [style.border-radius]="radius(i + 1)">
+							<div class="m-head">
 								<h3>
 									{{ event.name | typography }}
 									@if (event.status === "cancelled") {
 										<span class="cancelled">Zrušeno</span>
 									}
 								</h3>
-								<svg class="m-chev" viewBox="0 0 24 24" aria-hidden="true">
-									<path
-										d="M6 9l6 6 6-6"
-										fill="none"
-										stroke="currentColor"
-										stroke-width="2.6"
-										stroke-linecap="round"
-										stroke-linejoin="round"
-									/>
-								</svg>
-							</summary>
+							</div>
 							<div class="m-body">
 								<span class="pills"
 									><ng-container
@@ -213,7 +199,7 @@
 									/>
 								</div>
 							</div>
-						</details>
+						</div>
 					</article>
 				}
 			</div>
