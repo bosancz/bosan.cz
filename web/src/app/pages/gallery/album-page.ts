@@ -13,7 +13,7 @@ import {
 } from "@angular/core";
 import { ApiService, LiveData } from "../../core/api.service";
 import { AccountService } from "../../core/account.service";
-import { eventGroupIds, groupInfo } from "../../core/groups";
+import { eventGroupIds, GroupsService } from "../../core/groups";
 import { AlbumDetail, AlbumPhoto } from "../../core/schema";
 import { OG_IMAGE_SIZE, SeoService } from "../../core/seo.service";
 import { albumDatesWithYear, albumName } from "./gallery-dates";
@@ -37,6 +37,7 @@ export class AlbumPage implements OnInit {
 	protected readonly account = inject(AccountService);
 	private readonly api = inject(ApiService);
 	private readonly seo = inject(SeoService);
+	private readonly groupsService = inject(GroupsService);
 	private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
 
 	private readonly source = signal<LiveData<AlbumDetail> | undefined>(undefined);
@@ -61,7 +62,7 @@ export class AlbumPage implements OnInit {
 	});
 	protected readonly groups = computed(() => {
 		const event = this.data()?.event;
-		return event ? eventGroupIds(event).map(groupInfo) : [];
+		return event ? eventGroupIds(event).map((id) => this.groupsService.info(id)) : [];
 	});
 	protected readonly leaders = computed(() =>
 		(this.data()?.event?.leaders ?? []).map((leader) => leader.nickname).join(", "),

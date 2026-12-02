@@ -343,11 +343,7 @@
 </main>
 
 <ng-template #campCard let-camp>
-	<img
-		class="historie-icon"
-		[src]="camp.trip ? '/img/event-types/kayak.svg' : '/img/event-types/tent.svg'"
-		alt=""
-	/>
+	<img class="historie-icon" [src]="camp.trip ? '/img/event-types/kayak.svg' : '/img/event-types/tent.svg'" alt="" />
 	<div class="historie-body">
 		<div class="historie-name">{{ camp.label }}</div>
 		@if (camp.detail) {
