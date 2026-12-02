@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject } from "@angular/core";
 import { ApiService } from "../../core/api.service";
 import { PublicGroup } from "../../core/schema";
-import { groupInfo } from "../../core/groups";
+import { GroupsService } from "../../core/groups";
 import { ORGANIZATION_LD, SeoService } from "../../core/seo.service";
 import { VenueMap } from "./venue-map";
 import { InlineMarkdownPipe } from "../../core/markdown";
@@ -55,6 +55,7 @@ const ROTATIONS = [-2, 1.5, -1, 2];
 })
 export class ContactsPage {
 	private readonly seo = inject(SeoService);
+	private readonly groupsService = inject(GroupsService);
 
 	protected readonly content = CONTACTS_CONTENT;
 
@@ -140,7 +141,7 @@ export class ContactsPage {
 	}
 
 	protected group(id: string) {
-		return groupInfo(id);
+		return this.groupsService.info(id);
 	}
 
 	protected rotation(index: number): string {

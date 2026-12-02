@@ -60,7 +60,7 @@
 				<p [innerHTML]="paragraph"></p>
 			}
 			<ul class="pills" aria-label="Oddíly">
-				@for (group of groups; track group.id) {
+				@for (group of groups(); track group.id) {
 					<li [style.background]="group.color" [style.color]="group.text" [title]="group.name">
 						{{ group.id }}
 					</li>

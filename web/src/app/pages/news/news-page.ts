@@ -3,7 +3,7 @@ import { RouterLink } from "@angular/router";
 import { ApiService } from "../../core/api.service";
 import { formatDateRange, formatWeekdayRange, monthName, parseDate } from "../../core/dates";
 import { eventTypeIcon } from "../../core/event-types";
-import { eventGroupIds, groupInfo } from "../../core/groups";
+import { eventGroupIds, GroupsService } from "../../core/groups";
 import { Album } from "../../core/schema";
 import { ORGANIZATION_LD, SITE_NAME, SeoService } from "../../core/seo.service";
 import { InlineMarkdownPipe, ParagraphsPipe } from "../../core/markdown";
@@ -104,6 +104,7 @@ function longAlbumDates(album: Album): string {
 export class NewsPage {
 	private readonly api = inject(ApiService);
 	private readonly seo = inject(SeoService);
+	private readonly groupsService = inject(GroupsService);
 	private readonly program = this.api.program();
 	private readonly albums = this.api.recentAlbums(PHOTO_ALBUMS);
 	private readonly stats = this.api.galleryStats();
@@ -142,7 +143,7 @@ export class NewsPage {
 					e.status === "public" &&
 					!!e.publishedAt &&
 					new Date(e.publishedAt).getTime() >= Date.now() - NEWS_DAYS * DAY,
-				groups: eventGroupIds(e).map((id) => groupInfo(id)),
+				groups: eventGroupIds(e).map((id) => this.groupsService.info(id)),
 			})),
 	);
 

@@ -14,7 +14,7 @@ import {
 } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { SeoService } from "../../core/seo.service";
-import { groupInfo, sortGroupIds } from "../../core/groups";
+import { GroupsService, sortGroupIds } from "../../core/groups";
 import { goToSection } from "../../core/page-sections";
 import { InlineMarkdownPipe, ParagraphsPipe } from "../../core/markdown";
 import { CAMP_CONTENT, CampChapter } from "../../../content/content";
@@ -128,6 +128,7 @@ export class CampPage {
 	private readonly injector = inject(Injector);
 	private readonly destroyRef = inject(DestroyRef);
 	private readonly seo = inject(SeoService);
+	private readonly groupsService = inject(GroupsService);
 	private readonly camps = inject(ApiService).camps();
 	private readonly history = inject(ApiService).campsHistory();
 
@@ -184,7 +185,7 @@ export class CampPage {
 	}
 
 	protected group(id: string) {
-		return groupInfo(id);
+		return this.groupsService.info(id);
 	}
 
 	protected activeLabel(): string {

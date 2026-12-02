@@ -6,7 +6,7 @@ import { AccountService } from "../../core/account.service";
 import { ApiService } from "../../core/api.service";
 import { SeoService } from "../../core/seo.service";
 import { ProgramEvent } from "../../core/schema";
-import { eventGroupIds, GroupInfo, groupInfo } from "../../core/groups";
+import { eventGroupIds, GroupInfo, GroupsService } from "../../core/groups";
 import { eventTypeIcon } from "../../core/event-types";
 import { formatPhone, phoneHref } from "../../core/phone";
 import { InlineMarkdownPipe, MarkdownPipe, markdownToText } from "../../core/markdown";
@@ -38,6 +38,7 @@ interface MonthSection {
 export class ProgramPage {
 	private readonly api = inject(ApiService);
 	private readonly seo = inject(SeoService);
+	private readonly groupsService = inject(GroupsService);
 	private readonly route = inject(ActivatedRoute);
 	private readonly document = inject(DOCUMENT);
 	private readonly injector = inject(Injector);
@@ -101,7 +102,7 @@ export class ProgramPage {
 	}
 
 	protected groupsOf(event: ProgramEvent): GroupInfo[] {
-		return eventGroupIds(event).map(groupInfo);
+		return eventGroupIds(event).map((id) => this.groupsService.info(id));
 	}
 
 	protected leadersOf(event: ProgramEvent) {
