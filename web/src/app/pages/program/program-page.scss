@@ -528,17 +528,11 @@ h2 {
 		background: #fff;
 		overflow: hidden;
 
-		summary {
-			list-style: none;
+		.m-head {
 			display: flex;
 			align-items: center;
 			gap: 10px;
 			padding: 14px 14px 14px 16px;
-			cursor: pointer;
-
-			&::-webkit-details-marker {
-				display: none;
-			}
 		}
 
 		h3 {
@@ -552,21 +546,9 @@ h2 {
 			color: var(--navy);
 		}
 
-		&[open] .m-chev {
-			transform: rotate(180deg);
-		}
-
 		.interni-link {
 			opacity: 0.4;
 		}
-	}
-
-	.m-chev {
-		width: 20px;
-		height: 20px;
-		flex-shrink: 0;
-		color: var(--navy);
-		transition: transform 0.2s;
 	}
 
 	.m-body {

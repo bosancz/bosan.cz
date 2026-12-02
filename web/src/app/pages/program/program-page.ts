@@ -64,8 +64,6 @@ export class ProgramPage {
 		return sections;
 	});
 
-	protected readonly firstEventId = computed(() => this.sections()[0]?.events[0]?.id);
-
 	private readonly fragment = toSignal(this.route.fragment, { initialValue: this.route.snapshot.fragment });
 	private scrolledTo: number | null = null;
 	protected readonly targetId = computed(() => {
