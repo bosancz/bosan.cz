@@ -275,17 +275,28 @@ h1 {
 	}
 }
 
+.videos,
 .gallery {
-	:is(.article, .chronicle) + & {
+	:is(.article, .chronicle, .videos) + & {
 		margin-top: 40px;
 	}
 
 	@include bp.mobile {
 		padding: 24px var(--gutter) 0;
 
-		:is(.article, .chronicle) + & {
+		:is(.article, .chronicle, .videos) + & {
 			margin-top: 8px;
 		}
+	}
+}
+
+.video-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+	gap: 24px;
+
+	@include bp.mobile {
+		gap: 16px;
 	}
 }
 
@@ -338,6 +349,7 @@ h1 {
 
 #shrnuti,
 #kronika,
+#videa,
 #fotogalerie {
 	scroll-margin-top: 80px;
 }

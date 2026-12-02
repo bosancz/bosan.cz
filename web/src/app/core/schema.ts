@@ -50,7 +50,16 @@ export interface AlbumDetail extends Album {
 	description: string | null;
 	chronicle: AlbumChronicle | null;
 	event: AlbumEvent | null;
+	videos?: AlbumVideo[];
 	downloadUrl: string;
+}
+
+export interface AlbumVideo {
+	id: number;
+	youtubeId: string;
+	caption: string | null;
+	url: string;
+	embedUrl: string;
 }
 
 export interface AlbumEvent {
