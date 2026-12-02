@@ -94,6 +94,19 @@
 				</section>
 			}
 
+			@if (videos().length) {
+				<section id="videa" class="videos">
+					<div class="section-head">
+						<h2>Videa</h2>
+					</div>
+					<div class="video-list">
+						@for (video of videos(); track video.id) {
+							<bo-video-player [video]="video" />
+						}
+					</div>
+				</section>
+			}
+
 			@if (showGallery() && albumId(); as albumId) {
 				<section id="fotogalerie" class="gallery">
 					<div class="section-head">
