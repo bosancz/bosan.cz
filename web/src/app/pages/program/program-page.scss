@@ -90,6 +90,8 @@ h2 {
 .timeline,
 .event {
 	--when-width: 220px;
+	--bullet-size: 54px;
+	--bullet-top: 4px;
 }
 
 .event {
@@ -130,9 +132,9 @@ h2 {
 .bullet {
 	position: relative;
 	justify-self: center;
-	margin-top: 4px;
-	width: 54px;
-	height: 54px;
+	margin-top: var(--bullet-top);
+	width: var(--bullet-size);
+	height: var(--bullet-size);
 	display: block;
 	border-radius: 50%;
 	background: var(--light);
@@ -140,23 +142,24 @@ h2 {
 }
 
 .card {
+	--arrow-size: 20px;
 	position: relative;
 	margin-left: 14px;
 	background: #fff;
 	display: flex;
-	overflow: hidden;
-}
+	filter: drop-shadow(0 4px 12px rgba(42, 52, 120, 0.07));
 
-.event::after {
-	content: "";
-	position: absolute;
-	left: calc(var(--when-width) + 64px + 5px);
-	top: 22px;
-	width: 20px;
-	height: 20px;
-	background: #fff;
-	transform: rotate(45deg);
-	border-radius: 3px;
+	&::before {
+		content: "";
+		position: absolute;
+		left: calc(var(--arrow-size) / -2);
+		top: calc(var(--bullet-top) + (var(--bullet-size) - var(--arrow-size)) / 2);
+		width: var(--arrow-size);
+		height: var(--arrow-size);
+		background: inherit;
+		transform: rotate(45deg);
+		border-radius: 3px;
+	}
 }
 
 .pills {
@@ -296,6 +299,8 @@ h2 {
 .panel {
 	flex: 0 0 250px;
 	background: #fdf3e6;
+	border-top-right-radius: inherit;
+	border-bottom-right-radius: inherit;
 	border-left: 2px dashed #e7c08a;
 	padding: 22px 22px;
 	display: flex;
@@ -428,6 +433,8 @@ h2 {
 
 	.panel {
 		flex: 1 1 100%;
+		border-top-right-radius: 0;
+		border-bottom-left-radius: inherit;
 		border-left: 0;
 		border-top: 2px dashed #e7c08a;
 	}
@@ -527,6 +534,7 @@ h2 {
 		margin-left: 52px;
 		background: #fff;
 		overflow: hidden;
+		box-shadow: 0 4px 12px rgba(42, 52, 120, 0.07);
 
 		.m-head {
 			display: flex;
