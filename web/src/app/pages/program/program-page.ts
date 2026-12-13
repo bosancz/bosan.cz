@@ -117,8 +117,9 @@ export class ProgramPage {
 		});
 	}
 
-	protected radius(index: number): string {
-		return index % 2 === 0 ? "30px 22px 34px 20px" : "22px 30px 20px 34px";
+	protected radius(index: number, arrow = false): string {
+		const [topLeft, ...rest] = index % 2 === 0 ? [30, 22, 34, 20] : [22, 30, 20, 34];
+		return [arrow ? 14 : topLeft, ...rest].map((value) => `${value}px`).join(" ");
 	}
 
 	private jsonLd(): object[] {
